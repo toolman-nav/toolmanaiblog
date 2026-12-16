@@ -1,91 +1,90 @@
-const { execFileSync } = require("node:child_process");
+const fs = require("node:fs");
+const path = require("node:path");
+const { createHash } = require("node:crypto");
+const { collectSitemapUrls, normalizeUrl } = require("./submit-indexnow.cjs");
+const { siteOrigin } = require("../indexnow.config.cjs");
 
-const config = require("../indexnow.config.cjs");
-const { siteOrigin } = config;
+// Compare real published output, not source filenames. The site's static layout always
+// renders one <main>. Ignore shared chrome, asset version strings and rotating "继续阅读".
+function pageContent(html, imageIdentity = (src) => src) {
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+  const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1];
+  if (!title || !main) throw new Error("Missing title or main content");
+  const content = main
+    .split(/<div class="related-block">/i)[0]
+    .replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "")
+    .replace(/<[^>]+>/g, (tag) => {
+      if (/^<a\b/i.test(tag)) return " " + (tag.match(/\shref="([^"]+)"/i)?.[1] || "") + " ";
+      if (/^<img\b/i.test(tag)) {
+        const alt = tag.match(/\salt="([^"]*)"/i)?.[1];
+        const src = tag.match(/\ssrc="([^"]+)"/i)?.[1];
+        if (alt && src) return " " + JSON.stringify([alt, imageIdentity(src)]) + " ";
+      }
+      return " ";
+    })
+    .replace(/\s+/g, " ").trim();
 
-const ALL_URLS_MARKER = "__INDEXNOW_ALL__";
-const POST_PATH = /^src\/content\/posts\/.*\.md$/;
-const GLOBAL_SOURCE_PATH = /^src\//;
-
-function postUrlFromSource(source) {
-  const slug = source.match(/^slug:\s*["']?([a-z0-9]+(?:-[a-z0-9]+)*)["']?\s*$/m)?.[1];
-  if (!slug) throw new Error("Changed post is missing a valid slug");
-  return `${siteOrigin}/blog/${slug}/`;
+  return JSON.stringify([
+    title, content,
+    html.match(/<meta name="description" content="([^"]*)"/i)?.[1],
+    html.match(/<meta name="robots" content="([^"]*)"/i)?.[1],
+    html.match(/<link rel="canonical" href="([^"]*)"/i)?.[1],
+  ]);
 }
 
-function createPlan(changes, readAtRef) {
-  const urls = new Set();
-  let all = false;
-
-  for (const change of changes) {
-    const paths = [change.oldPath, change.path].filter(Boolean);
-    const sourcePaths = paths.filter((file) => POST_PATH.test(file));
-
-    if (sourcePaths.length > 0) {
-      if (change.oldPath && POST_PATH.test(change.oldPath)) {
-        urls.add(postUrlFromSource(readAtRef(change.before, change.oldPath)));
-      }
-      if (change.path && change.status !== "D" && POST_PATH.test(change.path)) {
-        urls.add(postUrlFromSource(readAtRef(change.after, change.path)));
-      }
-      urls.add(`${siteOrigin}/`);
-      urls.add(`${siteOrigin}/blog/`);
-      continue;
+function snapshot(dist) {
+  const pages = new Map();
+  const hashes = new Map();
+  function imageIdentity(src) {
+    // Astro generates different filenames when the checkout path changes.
+    if (!/^\/_astro\/[\w.-]+$/.test(src)) return src;
+    if (!hashes.has(src)) {
+      const bytes = fs.readFileSync(path.join(dist, src));
+      hashes.set(src, createHash("sha256").update(bytes).digest("hex"));
     }
-
-    if (paths.some((file) => GLOBAL_SOURCE_PATH.test(file) && file !== "src/pages/deployment.json.js")) {
-      all = true;
-    }
-    if (paths.some((file) => file === "astro.config.mjs" || file === "public/_redirects")) {
-      all = true;
-    }
-    if (paths.some((file) => file === "indexnow.config.cjs" || file === `public/${config.keyFileName}`)) {
-      all = true;
-    }
+    return hashes.get(src);
   }
 
-  return { all, urls: [...urls].sort() };
+  for (const value of collectSitemapUrls(dist)) {
+    const url = normalizeUrl(value);
+    const pathname = decodeURI(new URL(url).pathname);
+    if (!pathname.endsWith("/")) continue;
+    const file = path.join(dist, pathname, "index.html");
+    pages.set(url, pageContent(fs.readFileSync(file, "utf8"), imageIdentity));
+  }
+  if (!pages.has(siteOrigin + "/")) throw new Error("Incomplete sitemap in " + dist);
+
+  // Real legacy URLs may no longer be in either sitemap. Never submit redirect patterns.
+  const redirects = path.join(dist, "_redirects");
+  if (fs.existsSync(redirects)) {
+    for (const line of fs.readFileSync(redirects, "utf8").split(/\r?\n/)) {
+      const [source, destination, status] = line.trim().split(/\s+/);
+      if (!source.startsWith("/") || /[:*]/.test(source) || !destination || !status) continue;
+      pages.set(normalizeUrl(source), JSON.stringify([status, destination]));
+    }
+  }
+  // Cloudflare handles the two old archive paths with a Pages function because
+  // the destination depends on the category. They never appear in _redirects.
+  const routes = path.join(dist, "_routes.json");
+  if (fs.existsSync(routes)) {
+    const { include } = JSON.parse(fs.readFileSync(routes, "utf8"));
+    for (const source of ["/archive", "/archive/"]) {
+      if (include.includes(source)) pages.set(normalizeUrl(source), "archive redirect");
+    }
+  }
+  return pages;
 }
 
-function parseNameStatus(output, before, after) {
-  return output
-    .split(/\r?\n/)
-    .filter(Boolean)
-    .map((line) => {
-      const [status, firstPath, secondPath] = line.split("\t");
-      if (!status || !firstPath) throw new Error(`Unexpected git diff line: ${line}`);
-      if (status.startsWith("R") || status.startsWith("C")) {
-        return { status: status[0], oldPath: firstPath, path: secondPath, before, after };
-      }
-      return { status: status[0], oldPath: status[0] === "D" ? firstPath : undefined, path: status[0] === "D" ? undefined : firstPath, before, after };
-    });
-}
-
-function collectChangedUrls(before, after, git = "git") {
-  if (!before || /^0+$/.test(before)) return { all: true, urls: [] };
-  const output = execFileSync(git, ["-c", "core.quotePath=false", "diff", "--name-status", "--find-renames", before, after], {
-    encoding: "utf8",
-  });
-  const changes = parseNameStatus(output, before, after);
-  const readAtRef = (ref, file) => execFileSync(git, ["show", `${ref}:${file}`], { encoding: "utf8" });
-  return createPlan(changes, readAtRef);
-}
-
-function main() {
-  const [before, after] = process.argv.slice(2);
-  if (!before || !after) throw new Error("Usage: node scripts/collect-indexnow-urls.cjs <before-sha> <after-sha>");
-  const plan = collectChangedUrls(before, after);
-  if (plan.all) console.log(ALL_URLS_MARKER);
-  else if (plan.urls.length > 0) console.log(plan.urls.join("\n"));
+function changedUrls(before, after) {
+  return [...new Set([...before.keys(), ...after.keys()])]
+    .filter((url) => before.get(url) !== after.get(url))
+    .sort();
 }
 
 if (require.main === module) {
-  try {
-    main();
-  } catch (error) {
-    console.error(`IndexNow change detection failed: ${error.message}`);
-    process.exitCode = 1;
-  }
+  const [before, after] = process.argv.slice(2);
+  if (!before || !after) throw new Error("Usage: node scripts/collect-indexnow-urls.cjs <previous-dist> <current-dist>");
+  for (const url of changedUrls(snapshot(before), snapshot(after))) console.log(url);
 }
 
-module.exports = { ALL_URLS_MARKER, createPlan, parseNameStatus, postUrlFromSource };
+module.exports = { changedUrls, pageContent, snapshot };

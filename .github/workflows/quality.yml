@@ -39,3 +39,6 @@ jobs:
 
       - name: Build the static site
         run: pnpm build
+
+      - name: Verify sitemap, redirects, internal links and rendered pages
+        run: pnpm verify:seo

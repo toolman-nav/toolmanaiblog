@@ -1,6 +1,7 @@
 ---
 import { isPublished } from "../../../../lib/publication.mjs";
 import { getCollection } from "astro:content";
+import { tutorialCategoryCopy } from "../../../../data/category-copy.mjs";
 import SiteLayout from "../../../../layouts/SiteLayout.astro";
 import TutorialCard from "../../../../components/TutorialCard.astro";
 import { postsToArticles } from "../../../../lib/posts.mjs";
@@ -22,18 +23,17 @@ const tutorials = postsToArticles(posts);
 const tutorialCategories = [...new Set(tutorials.map((article) => article.category))];
 const activeCategory = matchRouteValue(Astro.params.categorySlug, tutorialCategories) || category;
 const matched = tutorials.filter((article) => article.category === activeCategory);
-const title = `${activeCategory} - AI教程 - 工具人AI导航`;
-const description = `系统整理${activeCategory}相关 AI 教程，适合按主题持续学习和内容运营。`;
+const { title, description } = tutorialCategoryCopy(activeCategory, matched);
 const canonical = blogCategoryPath(activeCategory);
 const structuredData = collectionPageSchema({
-  name: `${activeCategory}`,
+  name: title,
   description,
   path: canonical,
   items: matched.map((article) => ({ name: article.title, url: blogDetailPath(article) })),
 });
 ---
 
-<SiteLayout activeNav="tutorials" title={title} description={description} canonical={canonical} structuredData={structuredData}>
+<SiteLayout activeNav="tutorials" title={`${title} - 工具人AI导航`} description={description} canonical={canonical} structuredData={structuredData}>
   <section class="tutorial-page" aria-labelledby="tutorialCategoryTitle">
     <h1 id="tutorialCategoryTitle" class="section-title">{activeCategory}</h1>
     <label class="search-field tutorial-search-field">

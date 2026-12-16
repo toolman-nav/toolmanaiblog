@@ -6,15 +6,15 @@ import { toolCategoryPath, toolDetailPath, toolSubcategoryPath, blogDetailPath }
 import { collectionPageSchema } from "../../lib/seo.mjs";
 import { isPublished } from "../../lib/publication.mjs";
 import { postsToArticles } from "../../lib/posts.mjs";
+import { directoryTutorials, guidesForTool } from "../../lib/tool-guides.mjs";
 const sections = site.getToolSections();
 const articles = postsToArticles(await getCollection("posts", ({ data }) => isPublished(data)));
-const primaryGuides = { ...{"wild-ai":"chatgpt-plus-subscription-guide","nf-video":"chatgpt-plus-subscription-guide","universalbus":"chatgpt-plus-subscription-guide","account-planet":"telegram-account-guide","2233-ai":"claude-subscription-guide","sms-man":"telegram-account-guide"},  ...{"ollama":"deepseek-harness-install-guide","dsh-desktop":"deepseek-harness-install-guide","dsh-plugin-list":"deepseek-harness-install-guide","cherry-studio":"claude-china-guide-2026","nextchat":"claude-china-guide-2026","lobechat":"claude-china-guide-2026","doubao":"suno-ai-music-guide","gemini":"google-ai-studio-guide","apkmirror":"google-play-install-guide","ping0":"claude-subscription-guide","checkcc":"claude-china-guide-2026"},  ...{"codex":"codex-china-guide-2026","deepseek-harness":"deepseek-harness-install-guide","cc-switch":"codex-china-guide-2026","deepseek":"ai-mindmap-guide","kimi":"ai-ppt-tools-guide","z-ai":"ai-ppt-tools-guide","bigmodel":"claude-code-guide","napkin-ai":"ai-ppt-tools-guide","markmap":"ai-mindmap-guide","xmind":"ai-mindmap-guide","mapify":"ai-mindmap-guide","gitmind":"ai-mindmap-guide","wps-ai":"ai-mindmap-guide","openrouter":"claude-china-guide-2026","cursor":"claude-subscription-guide","telegram":"telegram-account-guide","proton-mail":"google-account-email-guide","tuta-mail":"google-account-email-guide","icloud-mail":"google-account-email-guide","gmail":"google-account-email-guide","google-play":"google-play-install-guide","apple-account":"us-apple-id-guide"},  claude: "claude-china-guide-2026", chatgpt: "chatgpt-plus-subscription-guide", "claude-code": "claude-code-guide", "google-ai": "google-ai-studio-guide" };
-const related = (tool) => articles.find((article) => article.slug === primaryGuides[tool.id] || article.id === primaryGuides[tool.id]) || articles.find((article) => article.relatedTools.includes(tool.slug || tool.id) || article.relatedTools.includes(tool.id));
-const description = "精选 AI 工具与中文上手教程，按用途发现工具，从了解走向实际使用。";
+const related = (tool) => guidesForTool(tool, articles)[0];
+const description = "按名称、用途或标签搜索 AI 工具和海外数字服务。选好对话助手、代码编辑器、音乐或办公工具后，可直接访问产品网站，也可先看对应的中文上手教程。";
 const structuredData = collectionPageSchema({ name: "AI工具导航", description, path: "/tools/", items: site.tools.map((tool) => ({ name: tool.name, url: toolDetailPath(tool) })) });
-const tutorials = articles.filter((article) => article.relatedTools.some((id) => site.tools.some((tool) => (tool.slug || tool.id) === id))).slice(0, 3);
+const tutorials = directoryTutorials(articles, site.tools);
 ---
-<SiteLayout activeNav="tools" title="AI导航 - 工具人AI导航" description={description} canonical="/tools/" structuredData={structuredData}>
+<SiteLayout activeNav="tools" title="AI 工具与海外数字服务目录 - 工具人AI导航" description={description} canonical="/tools/" structuredData={structuredData}>
   <div class="curated-directory">
     <section class="directory-intro" aria-labelledby="toolsTitle">
       <div class="intro-copy"><span class="eyebrow">精选工具 · 中文教程</span><h1 id="toolsTitle">找到工具，<br />也找到用法<span>。</span></h1><p>从对话、编程到音乐创作，选一个适合你的工具开始。</p></div>

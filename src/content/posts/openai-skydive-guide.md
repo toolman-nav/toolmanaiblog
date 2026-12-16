@@ -180,7 +180,7 @@ Pro 现在分三档：$100、$200、$500。怎么选，可以直接看 **Skydive
 
 **继续阅读：**
 
-- 会员档位怎么选：[ChatGPT 会员价格与额度对比](https://toolmanai.com/blog/chatgpt-plans-comparison-2026/)
+- 月预算 20 美元怎么选？[ChatGPT、Gemini、Claude 和 Grok 会员对比](/blog/ai-membership-comparison-2026/)
 - 和 dot 有什么区别：[ChatGPT dot 使用教程](https://toolmanai.com/blog/chatgpt-dot-guide/)
 - 付款报错逐个解决：[ChatGPT Plus 国内订阅教程](https://toolmanai.com/blog/chatgpt-plus-subscription-guide/)
 - 第一次用 GPT-6：[GPT-6 Astra 国内使用教程](https://toolmanai.com/blog/gpt-6-astra-china-guide/)

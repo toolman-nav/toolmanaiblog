@@ -7,16 +7,15 @@ import ToolCard from "../components/ToolCard.astro";
 import TutorialCard from "../components/TutorialCard.astro";
 import { postsToArticles } from "../lib/posts.mjs";
 import { blogDetailPath, toolDetailPath } from "../lib/routes.mjs";
-import { collectionPageSchema, websiteSchema } from "../lib/seo.mjs";
+import { collectionPageSchema } from "../lib/seo.mjs";
 
 const githubPosts = await getCollection("posts", ({ data }) => isPublished(data));
 const homeArticles = postsToArticles(githubPosts).slice(0, 8);
 const popularTools = site.getPopularTools(8);
 const githubTitleSmokeTest = "Claude Code国内使用指南";
 const title = "工具人AI导航：AI 工具评测与国内使用教程";
-const description = "工具人AI导航精选 AI 工具、实用教程和数字服务指南，帮助中文用户更快找到工具、学会方法、搭建工作流。";
+const description = "工具人AI导航为中文用户整理 AI 工具入口、评测和国内使用教程。按任务查找写作、编程或资料分析工具，也可以从推荐文章了解账号准备、会员选择与常见问题。";
 const structuredData = [
-  websiteSchema(),
   collectionPageSchema({
     name: "工具人AI导航推荐内容",
     description,

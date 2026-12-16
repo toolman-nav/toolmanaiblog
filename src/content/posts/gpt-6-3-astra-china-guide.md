@@ -3,7 +3,7 @@ title: "GPT-6.3 Astra 国内怎么用？Plus 如何充值升级？（附避坑�
 seoTitle: "GPT-6.3 Astra 国内怎么用？Plus 充值升级教程"
 slug: gpt-6-3-astra-china-guide
 published: 2026-12-14
-dateModified: 2026-12-14
+dateModified: 2026-12-16
 description: "GPT-6.3 Astra 于 12 月 11 日发布：Free 和 Go 用不了、Plus 就能开，但入口不在 Chat 而在 Work 和 Codex。这篇讲清谁能用、四个充值渠道怎么选、五步找到模型、3 倍额度怎么算，附 6 条避坑。"
 image: "../../assets/images/gpt-6-3-astra-china-guide/00.webp"
 tags: ["GPT-6.3", "GPT-6.3 Astra", "ChatGPT", "Codex", "教程"]
@@ -190,7 +190,7 @@ Codex 的模型设置**独立于主界面**，不会跟着自动切。进去手�
 
 **继续阅读：**
 
-- 会员档位怎么选：[ChatGPT 会员价格与额度对比](https://toolmanai.com/blog/chatgpt-plans-comparison-2026/)
+- 月预算 20 美元怎么选？[ChatGPT、Gemini、Claude 和 Grok 会员对比](/blog/ai-membership-comparison-2026/)
 - 第一次用 GPT-6：[GPT-6 Astra 国内使用教程](https://toolmanai.com/blog/gpt-6-astra-china-guide/)
 - 付款报错逐个解决：[ChatGPT Plus 国内订阅教程](https://toolmanai.com/blog/chatgpt-plus-subscription-guide/)
 - Codex 怎么装：[Codex 国内使用教程](https://toolmanai.com/blog/codex-china-guide-2026/)

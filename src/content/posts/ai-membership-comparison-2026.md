@@ -170,7 +170,7 @@ Claude 最怕的就是账号不稳，所以**优先充自己的账号，别买�
 - **账号星球**：[https://acceboyaibot.acceboy.com/](https://acceboyaibot.acceboy.com/)
 - **Wild AI**：[https://bewild.ai?code=TOOLMAN](https://bewild.ai?code=TOOLMAN)
 
-完整的使用和防封方法看这篇：[Claude 国内使用教程](https://toolmanai.com/blog/claude-china-guide-2026/)
+先确认账号和地区是否符合官方要求，详见[Claude 国内使用教程](https://toolmanai.com/blog/claude-china-guide-2026/)
 
 ---
 

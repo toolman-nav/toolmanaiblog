@@ -19,12 +19,15 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/website-h5'
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    outputs:
+      urls: ${{ steps.due.outputs.urls }}
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: website-h5
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -42,11 +45,32 @@ jobs:
             exit 1
           fi
           curl --fail --silent --show-error --max-time 60 --output /dev/null --request POST "$DEPLOY_HOOK"
-      - name: Verify articles are online after deployment
-        if: steps.due.outputs.needed == 'true'
+  # Rerunning just the failed job reuses the original plan even after the 404s disappear.
+  verify-and-notify:
+    needs: deploy
+    if: needs.deploy.outputs.urls != '' && needs.deploy.outputs.urls != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restore the original list of URLs
+        env:
+          PLAN_JSON: ${{ needs.deploy.outputs.urls }}
+        run: jq -er '.[]' <<< "$PLAN_JSON" > "$RUNNER_TEMP/scheduled-indexnow.txt"
+      - name: Verify new articles and listings after deployment
+        env:
+          INDEXNOW_PLAN_FILE: ${{ runner.temp }}/scheduled-indexnow.txt
         run: node scripts/scheduled-publish.mjs --verify
+      - name: Notify IndexNow of newly published URLs
+        run: node scripts/submit-indexnow.cjs --urls-file "$RUNNER_TEMP/scheduled-indexnow.txt"
       - name: Report failure
         if: failure()
         run: |
-          echo '::error::Scheduled publication failed. Check the failing step; the next scheduled check will retry.'
-          echo 'Publication check or deployment failed. Enable GitHub Actions failure notifications to receive email.' >> "$GITHUB_STEP_SUMMARY"
+          echo '::error::Verification or IndexNow submission failed. Check the failing step.'
+          echo 'Use Re-run failed jobs to reuse the original URL list without triggering another deployment.' >> "$GITHUB_STEP_SUMMARY"

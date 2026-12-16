@@ -1,6 +1,9 @@
 // A date-only published value means 08:00 Asia/Shanghai (00:00 UTC).
 // Capture once so every route in a build uses the same cutoff.
-const buildNow = Date.now();
+// Only the previous revision in the IndexNow diff gets a historical cutoff.
+const asOf = process.env.INDEXNOW_COMPARE_AS_OF;
+const buildNow = asOf ? Date.parse(asOf) : Date.now();
+if (!Number.isFinite(buildNow)) throw new Error("Invalid IndexNow comparison time");
 export function publicationTime(published) {
   const day = published instanceof Date
     ? (Number.isFinite(published.getTime()) ? published.toISOString().slice(0, 10) : '')

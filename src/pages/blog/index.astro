@@ -11,8 +11,8 @@ const githubPosts = await getCollection("posts", ({ data }) => isPublished(data)
 const tutorials = postsToArticles(githubPosts);
 const tutorialCategories = [...new Set(tutorials.map((article) => article.category))];
 const githubTitleSmokeTest = "Claude Code国内使用指南";
-const title = "AI教程 - 工具人AI导航";
-const description = "系统学习 AI 工具、提示词、办公、绘画、编程和自动化工作流教程。";
+const title = "AI 使用教程与会员订阅指南 - 工具人AI导航";
+const description = "按工具名称或使用场景搜索中文教程，查看 Poe 和 Claude 的订阅条件、NotebookLM 的资料整理方法，以及 Codex 和 Claude Code 的安装与配置步骤。";
 const structuredData = collectionPageSchema({
   name: "AI教程",
   description,

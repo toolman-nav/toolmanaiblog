@@ -1,5 +1,6 @@
 ---
 import site from "../../../../../data/site.mjs";
+import { toolCategoryCopy } from "../../../../../data/category-copy.mjs";
 import ToolSidebar from "../../../../../components/ToolSidebar.astro";
 import ToolTile from "../../../../../components/ToolTile.astro";
 import SiteLayout from "../../../../../layouts/SiteLayout.astro";
@@ -20,18 +21,17 @@ const activeCategory = matchRouteValue(Astro.params.categorySlug, site.categorie
 const activeSubcategory = matchRouteValue(Astro.params.subcategorySlug, category.subcategories) || subcategory;
 const tools = site.tools.filter((tool) => tool.category === category.name && tool.subcategory === subcategory);
 const sectionId = `tool-subcategory-${category.name}-${subcategory}`;
-const title = `${subcategory} - ${category.name}工具 - 工具人AI导航`;
-const description = `浏览${category.name}分类下的${subcategory} AI 工具，快速找到适合当前场景的工具。`;
+const { title, description } = toolCategoryCopy(subcategory, tools);
 const canonical = toolSubcategoryPath(category.name, subcategory);
 const structuredData = collectionPageSchema({
-  name: `${subcategory}工具`,
+  name: title,
   description,
   path: canonical,
   items: tools.map((tool) => ({ name: tool.name, url: toolDetailPath(tool) })),
 });
 ---
 
-<SiteLayout activeNav="tools" title={title} description={description} canonical={canonical} structuredData={structuredData}>
+<SiteLayout activeNav="tools" title={`${title} - 工具人AI导航`} description={description} canonical={canonical} structuredData={structuredData}>
   <section class="directory-shell" aria-labelledby="toolsSubcategoryTitle">
     <div class="tool-directory-layout">
       <ToolSidebar categories={site.categories} activeCategory={activeCategory} activeSubcategory={activeSubcategory} />

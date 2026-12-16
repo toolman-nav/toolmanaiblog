@@ -1,183 +1,94 @@
 ---
-title: "Poe国内如何订阅和使用？手把手教你|Poe国内订阅充值办法"
-seoTitle: "Poe 国内使用教程 2026：订阅与 API"
+title: "Poe 国内能订阅吗？积分充值、套餐选择和取消续费指南"
+seoTitle: "Poe 国内能订阅吗？积分充值、套餐用量和取消续费"
 slug: poe-subscription-guide
 published: 2026-01-09
-dateModified: 2026-01-09
-description: "详解Poe四大优势、API调用方法及国内订阅全攻略，原生体验Sora2和Veo3.1视频生成。低风险、不降智，国内用户最佳的AI替代方案，支持API调用。"
+dateModified: 2026-12-16
+description: "Poe 国内能订阅吗？按官网地区表核对网页、iOS 和安卓的购买条件，用一条消息估算积分消耗，区分会员续费与单次充值，再按原付款渠道取消订阅。附 Poe API 密钥和积分明细入口。"
 image: ""
 tags: ["AI工具", "Poe", "Poe国内使用教程"]
 category: "海外AI使用教程"
 relatedTools: ["poe", "claude", "chatgpt"]
 faq:
-  - q: "Poe 不付费能用到什么程度？"
-    a: "免费账号每天有 3000 积分，可以体验 GPT、Claude、Gemini 等模型的基础对话，轻度使用基本够用，重度使用再考虑订阅。"
-  - q: "国内怎么订阅 Poe 会员？"
-    a: "有双币卡可尝试官网银联通道，但通过率较低；更常见的做法是通过美区 Apple ID 或 Google Play 充值，或选择有备案的第三方短期代充。"
-  - q: "Poe 支持 API 调用吗？"
-    a: "支持。在 poe.com/api_key 页面生成密钥即可调用，适合暂时无法直接开通 OpenAI API 的用户。"
+  - q: "中国大陆可以直接订阅 Poe 吗？"
+    a: "截至 2026 年 12 月 16 日，Poe 的订阅地区表未列中国大陆。请按所在地查看官网、App Store 和 Google Play 三列，不能只凭结账截图判断。"
+  - q: "Poe 每天有多少免费积分？"
+    a: "免费积分按 24 小时周期重置，不累积。具体数量看账号设置里的积分余额，不同机器人和对话长度会影响能发送的消息数。"
+  - q: "只想临时充值 Poe 积分，需要升级套餐吗？"
+    a: "符合条件的订阅用户可在 Poe API 密钥页另购积分，购买前核对价格和有效期。加购积分与套餐续费分开管理。"
+  - q: "取消 Poe 订阅后还能用吗？"
+    a: "在原购买平台确认取消后，通常能用到已付费周期结束。取消下期续费与申请本期退款是两件事。"
 ---
-如果你遇到过：
 
-> * 注册了Claude，结果撑不到一天就被封。
->
-> * ChatGPT越用越傻，明显被降智。
->
-> * Sora2没邀请进不去。
+**截至 2026 年 12 月 16 日，Poe 官方订阅地区表没有列出中国大陆。** 如果你人在中国大陆，先别为订阅 Poe 购买礼品卡。即使旧截图上有某种银行卡的标志，也无法据此判断你的账号能否开通。
 
+打开 [Poe 官方购买说明](https://help.poe.com/hc/en-us/articles/19945140063636-Poe-Purchases-FAQs)，在文末的地区表里找所在地，再横向看网站、App Store 和 Google Play 三列。例如，表中香港三个渠道都标为可用，马来西亚仅列出两家应用商店。订阅地区和具体模型的开放范围还要分别核对。
 
+下文根据当天的官方文档整理，截图来自本文初版，供你辨认入口。价格、模型和支付方式请以自己的结账页为准。
 
-有一个很好的解决方法：
+## Poe 订阅和积分充值有什么区别？
 
+Poe 把多个 AI 机器人放进同一个聊天界面。你发消息、生成图片或通过 API 调用模型时，都可能消耗账号里的积分。先看你缺的是某项功能，还是这几天的用量。
 
+| 你的情况 | 先看哪里 | 如何选择 |
+| --- | --- | --- |
+| 偶尔提几个问题 | 设置里的积分余额和重置时间 | 免费积分每 24 小时重置，未用完的不会累积 |
+| 每天都用，或目标机器人要求付费 | 套餐详情中的机器人权限、每日或每月积分 | 按自己的使用频率选套餐，同时核对月付或年付 |
+| 已订阅，只为一个项目临时增加用量 | [Poe API 密钥页](https://poe.com/api/keys)的 Buy add-on points | 按需加购积分。官方列出的有效期为一年，不能退款或转让 |
 
-那就是去用Poe。
+付款周期和积分发放周期可以不同。例如，选择年付后，套餐仍可能按天发放积分。除非套餐另有说明，没用完的套餐积分不会转到下一期。
 
----
-## 什么是Poe？
+## 一次聊天要花多少积分？
 
+![Poe 首页的官方机器人和搜索机器人列表，可从这里选择要比较的模型](../../assets/images/poe-jiaocheng/01.webp)
 
+1. 在 [Poe](https://poe.com/) 选一个你能使用的机器人，新开对话。点顶部的 **Rates**，看首条消息的估算和计费规则。
+2. 发一条接近日常工作量的消息。比如你经常做会议纪要，就用一段去掉姓名的记录，要求列出待办事项、负责人和截止日。
+3. 打开回复旁的「…」，选 **Info** 查看这次实际用了多少积分。手机端可长按消息。若还要改写三轮，把后面三轮也算进去。
+4. 在网页版 **Settings → Points → View Points History** 核对整段对话的消耗。重复两三次，看看一次完整任务通常花多少积分。
 
-Poe，全称为“Platform of AI”，翻译过来就**“AI工具集合平台”**。
+假设一次整理和追问共用 400 积分，每个工作日做 6 次，就需要约 2,400 积分。按每月 20 个工作日算，约需 48,000 积分。如果有一天要集中做 15 次，当天就要 6,000 积分，选按日发放的套餐时尤其要留意这个峰值。
 
+这些数字只演示算法。长对话会带上之前的内容，后续消息的成本可能变高。换话题时可以新开对话，详见 [Poe 积分计费说明](https://help.poe.com/hc/en-us/articles/19944206309524-Poe-FAQs)。
 
+![Poe 中生成天气卡片的示例，左侧为对话与代码，右侧为网页预览](../../assets/images/poe-jiaocheng/02.webp)
 
-到这里已经不用过多解释了吧？
+如果你需要上图这样的网页预览，先用一个小任务试试目标机器人能否完成。购买 Poe 会员不会同时开通 [Claude Pro](/blog/claude-subscription-guide/) 或 ChatGPT Plus。
 
+## 如何开通 Poe 会员和取消自动续费？
 
+确认所在地和渠道受支持后，先记下登录的 Poe 账号。付款后，再回到同一账号的 **Settings → Subscription** 核对套餐和下次扣款时间。
 
-这是目前全球最大的人工智能模型聚合站。
+| 购买渠道 | 如何订阅 | 在哪里取消续费 |
+| --- | --- | --- |
+| Poe 网页版 | 左侧点 Get more points，展开 What’s included? 核对权益，选好套餐后前往 Stripe 结账 | Settings → Manage your subscription，按提示操作到出现取消确认 |
+| iPhone 或 iPad | 在 Poe 侧栏点 Subscribe，选好套餐后通过 App Store 确认 | 系统设置 → 你的姓名 → 订阅 → Poe → 取消订阅 |
+| 安卓 | 在 Poe 侧栏点 Subscribe，核对 Google 账号后确认 | Google Play → 头像 → 付款和订阅 → 订阅 → Poe → 取消订阅 |
 
+![Poe 旧版网页结账页，左侧列出扣款周期和今日应付总额，右侧填写付款资料](../../assets/images/poe-jiaocheng/04.webp)
 
+**找不到取消按钮时，先看收据由谁开出。** 在手机上用 Poe，也可能当初是在网页上买的。回原购买平台确认已取消和到期日，本期权益通常保留到期末。若有重复扣款，保留订单号，按[官方退款说明](https://help.poe.com/hc/en-us/articles/19945140063636-Poe-Purchases-FAQs)联系对应平台。
 
-它整合了众多顶尖AI模型，包括最新的语言模型如GPT-5、Claude 4.5 sonnet、Gemini 2.5Pro等。
+## 第三方页面里的「一个月」包含什么？
 
+下图是[环球巴士](https://universalbus.cn/?s=lTVZgwUD46)旧版商品页。图里同时出现「时长」「座位数」和「积分」三个选项。只看月价，很容易漏掉最重要的问题。
 
+![第三方 Poe 商品页将使用时长、座位数量和积分档位分开列出](../../assets/images/poe-jiaocheng/05.webp)
 
-此外，它还提供了Sora2、Veo3.1、可灵、海螺等热门视频生成模型，以及FLUX、GPT-4o、nano banana等先进的图像生成模型，为用户打造一站式的AI体验。
+先问清积分由谁使用、谁有权移除成员、付款后在哪里查余额和申请退款。Poe 官方的共享订阅允许成员共用积分，单个成员也可能耗尽全部余额。如果卖家无法解释你能控制哪些权益，或索要邮箱验证码、密码和 API 密钥，就先别下单。
 
-![Poe 支持的 AI 模型与工具列表](../../assets/images/poe-jiaocheng/01.webp)
+<blockquote class="affiliate-disclosure">上面的环球巴士链接含推广标识，通过该链接注册或购买可能为本站带来收益。截图仅用于说明商品字段，本站未核验其当前库存或交付情况。</blockquote>
 
----
-## 用Poe有哪些优势
+## 如何用 Poe API 调用模型？
 
+有有效订阅、想把 Poe 接入其他软件时，先看 [Poe 的接口配置说明](https://creator.poe.com/docs/external-applications/interface-configuration)。如果只在网页上聊天，可以跳过这一步。
 
+1. 打开 [Poe API 密钥页](https://poe.com/api/keys)，将密钥保存在自己控制的应用或环境变量中。不要把密钥贴进聊天窗口或公开代码。
+2. 在支持 OpenAI 兼容接口的客户端中，填入基础地址 `https://api.poe.com/v1` 和 Poe 密钥，模型名使用当前列表里的准确标识。
+3. 发一条简短测试消息，再查积分记录。[官方 API 文档](https://creator.poe.com/docs/external-applications/openai-compatible-api)说明，接口调用和网页对话共享订阅积分。接入自动化任务前先估算调用次数。
 
-相比单独订阅多个AI模型，Poe有着多方面的优势：
+![Poe 旧版 API 密钥页，密钥默认遮挡，下方可查剩余积分和使用历史](../../assets/images/poe-jiaocheng/03.webp)
 
-
-
-### 1. 一站体验全球顶尖AI，还能白嫖
-
-
-
-只需注册一个Poe账号，便能使用全球各种风格、能力各异的AI模型。而且Poe还提供每日3000积分的免费额度，足以满足轻度用户的基本需求，极大地降低了使用门槛。
-
-
-
-### 2.原生体验
-
-
-
-像Claude的artifacts、ChatGPT和Gemini的canvas功能，都能直接用。
-
-
-
-基本上能做到原生体验。
-
-![Poe 中的 Claude Artifacts 功能界面](../../assets/images/poe-jiaocheng/02.webp)
-
-
-
-
-
-### 3. 封号风险低，也不担心降智
-
-
-
-相比于ChatGPT降智，或Claude的封号困扰，Poe没有那么严苛的地区限制，因此账号被封的风险极低。
-
-
-
-如果某个模型因某些特殊原因暂时无法使用，用户还可以切换使用其他模型，完全不受影响。
-
-
-
-### 4.同样支持API调用
-
-
-
-另外说一个可能很多人都不知道的事，Poe也是支持API调用的！
-
-
-传送门：[https://poe.com/api_key](https://poe.com/api_key)
-
-
-所以如果你暂时无法直接支付OpenAI API，或许这也是一个不错的绕过方式。
-
-![Poe API 密钥页面](../../assets/images/poe-jiaocheng/03.webp)
-
-
----
-## 如何在国内订阅Poe？
-
-
-
-Poe订阅界面显示支持银联，虽然通过概率比较低，但有双bi卡的朋友不妨试试。
-
-![Poe 会员订阅与银联支付界面](../../assets/images/poe-jiaocheng/04.webp)
-
-
-
-此外想要在国内Poe，还有以下几种方式：
-
-
-
-### 1. 通过第三方服务
-
-
-
-最好选是有备案、运营时间久的，此外选择短期订阅、需要时再续费。
-
-
-
-目前支持Poe的还是比较少，有需要也可以看一下：
-
-传送门：[https://universalbus.cn/?s=lTVZgwUD46](https://universalbus.cn/?s=lTVZgwUD46)
-
-
-![第三方 Poe 订阅服务页面](../../assets/images/poe-jiaocheng/05.webp)
-
-
-
-
-
-### 2.苹果礼品卡或Google pay
-
-
-
-首先，你需要搞定app的下载，具体可看：
-
-* 【Apple】获取美区ID：
-
-[最新美区Apple ID注册及充值保姆级教程，3分钟丝滑拿下！](https://toolmanai.com/blog/us-apple-id-guide/)
-
-* 【安卓】获取Google play：
-
-[最新安卓手机安装Google Play保姆级教程（含谷歌三件套下载）](https://toolmanai.com/blog/google-play-install-guide/)
-
-
-
-然后通过苹果礼品卡或者Google pay去充值订阅，具体可看：
-
-[最新ChatGPT Plus国内升级订阅和使用方法盘点，超全！](https://toolmanai.com/blog/chatgpt-plus-subscription-guide/)
-
-
-
-Poe作为对国内用户比较友好的平台，作为大家体验一手全球顶尖AI是一个不错的选择，但如果你想要的是使用原版，也可以翻一下之前发过的其他教程。
-
-
-
-希望对你有帮助！
+想比较多个模型的效果，可以参考[多模型工作流的分工示例](/blog/multi-model-ai-workflow/)，先让两个机器人处理同一份材料，比较遗漏、返工次数和总积分。
 
 

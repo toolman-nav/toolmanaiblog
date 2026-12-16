@@ -1728,6 +1728,7 @@ html[data-theme="dark"] .theme-toggle-icon::before {
 }
 
 .markdown-body {
+  overflow-wrap: anywhere;
   color: #344054;
   font-size: 16px;
   line-height: 1.85;
@@ -2860,6 +2861,11 @@ html[data-theme="dark"] .about-hero {
   .tutorial-detail,
   .tool-detail-main {
     padding: 20px;
+  }
+
+  .markdown-body th,
+  .markdown-body td {
+    padding: 8px 6px;
   }
 
   .tool-sidebar {

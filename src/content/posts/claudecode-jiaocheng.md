@@ -4,7 +4,7 @@ seoTitle: "Claude Code 国内使用教程 2026"
 slug: claude-code-guide
 published: 2026-01-11
 dateModified: 2026-01-11
-description: "手把手带你用国产模型丝滑替代，快速拿下这款当前最强 AI 编程神器 —— Claude Code"
+description: "从安装 Claude Code 到接入智谱、Kimi 或 DeepSeek，逐步核对终端环境变量、模型名称和 API 额度，定位配置后仍无法对话的原因。"
 image: "../../assets/images/claudecode-jiaocheng/00.webp"
 tags: ["AI工具", "教程"]
 category: "AI教程"

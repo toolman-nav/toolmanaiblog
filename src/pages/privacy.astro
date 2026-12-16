@@ -1,0 +1,29 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { getIntegrationConfig } from "../config/integrations.mjs";
+import { breadcrumbSchema } from "../lib/seo.mjs";
+
+const { baiduTongjiId } = getIntegrationConfig(import.meta.env);
+const description = "查看工具人AI导航如何记录浏览偏好、处理站内搜索和统计访问来源，了解外部工具及推广链接的区别，以及清除本地数据的方法。";
+const breadcrumbs = breadcrumbSchema([{ name: "首页", url: "/" }, { name: "隐私说明", url: "/privacy/" }]);
+---
+<SiteLayout activeNav="" title="隐私说明与浏览设置 - 工具人AI导航" description={description} canonical="/privacy/" structuredData={[breadcrumbs]}>
+  <article class="panel tutorial-detail">
+    <a class="detail-back" href="/">‹ 返回首页</a>
+    <h1>隐私说明</h1>
+    <div class="detail-body markdown-body">
+      <p>更新于 2026 年 12 月 16 日。本说明适用于 toolmanai.com 的工具目录与教程。浏览这些页面无需在本站注册。</p>
+      <h2>浏览与站内搜索</h2>
+      <p>本站通过 Cloudflare 提供网页。访问时，网络服务会处理 IP 地址、请求的网址及浏览器信息，以传送内容和维护服务。工具搜索词可能出现在网址的 q 参数、浏览历史和访问记录中。请勿在搜索框中输入密码、密钥或私人资料。</p>
+      <h2>主题和目录偏好</h2>
+      <p>浏览器的本地存储会记住你选择的明暗主题、文章目录是否收起。要重置这些偏好，可在浏览器的隐私设置中找到 toolmanai.com，清除该站点的数据。</p>
+      <h2>访问统计</h2>
+      <p>页面加载后会尝试启动 Google Analytics，用于统计访问来源和各页的阅读情况。浏览器可能向 Google 发送页面网址、来源页和设备信息，Google 也可能读写 Cookie。详见 <a href="https://policies.google.com/technologies/partner-sites?hl=zh-CN">Google 关于合作网站数据的说明</a>。</p>
+      {baiduTongjiId && <p>本站也启用了百度统计，用来了解页面访问量和来源。</p>}
+      <p>你可以在浏览器中限制 Cookie 或使用 <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics 停用插件</a>。清除本机数据不会删除已经发送的统计记录。</p>
+      <h2>外部服务与推广链接</h2>
+      <p>点击外部链接后，你将在相应网站使用服务。部分链接含推荐标识，注册或购买可能给本站带来收益。提交个人资料、上传文件或付款前，请先查看对方的隐私和退款说明。</p>
+      <p>如有疑问，可通过页脚的社交账号联系工具人AI导航。请只提供相关页面的网址和问题描述，避免公开个人信息。</p>
+    </div>
+  </article>
+</SiteLayout>

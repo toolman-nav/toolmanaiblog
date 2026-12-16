@@ -74,6 +74,10 @@ for (const { source, destination } of redirectEntries) {
 }
 
 const sitemapXml = read("dist/sitemap-0.xml");
+const sitemapDates = new Map([...sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, row]) => [
+  row.match(/<loc>([^<]+)<\/loc>/)?.[1],
+  row.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]?.slice(0, 10),
+]));
 const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 assert.ok(sitemapUrls.length > 0, "sitemap must contain final public URLs");
 assert.ok(!sitemapUrls.includes("https://toolmanai.com/deployment.json"), "sitemap must exclude the deployment marker");
@@ -85,14 +89,76 @@ for (const url of sitemapUrls) {
   assert.ok(fs.existsSync(outputFileForUrl(url)), `sitemap URL must exist in build output: ${url}`);
 }
 
+const publishedPaths = new Set(sitemapUrls.map((url) => decodeURI(new URL(url).pathname)));
+const incoming = new Map();
+const ids = new Map();
+const titles = new Set();
+const descriptions = new Set();
+let links = 0;
+let fragments = 0;
+let datedPosts = 0;
+const failures = [];
 const parserInsertedGtag = /<script\b[^>]*\bsrc=["']https:\/\/www\.googletagmanager\.com\/gtag\/js[^"']*["']/;
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
+  const page = "/" + path.relative(dist, file).split(path.sep).join("/").replace(/index\.html$/, "");
+  const base = new URL(page, indexNow.siteOrigin);
+  if (page !== "/404.html") {
+    assert.ok(publishedPaths.has(page), 'Missing from sitemap: ' + page);
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    assert.equal(new URL(canonical).href, base.href, 'Canonical mismatch: ' + page);
+    assert.ok(!/<meta name="robots" content="[^"]*noindex/i.test(html), 'Noindex page in sitemap: ' + page);
+    assert.equal((html.match(/<h1\b/gi) || []).length, 1, 'Expected one H1: ' + page);
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1]?.trim();
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1]?.trim();
+    assert.ok(title && !titles.has(title), "Empty or duplicate title: " + page);
+    assert.ok(description && !descriptions.has(description), "Empty or duplicate description: " + page);
+    titles.add(title);
+    descriptions.add(description);
+  }
+  if (/^\/blog\/[^/]+\/$/.test(page)) {
+    const schema = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(([, json]) => JSON.parse(json)).find((item) => item["@type"] === "BlogPosting");
+    assert.ok(schema?.dateModified >= schema?.datePublished, 'Invalid article dates: ' + page);
+    assert.equal(sitemapDates.get(base.href), schema.dateModified, 'Incorrect lastmod: ' + page);
+    datedPosts++;
+  }
+  // Resolve absolute and relative links just as a browser would, including query strings.
+  const markup = html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+  for (const [, , raw] of markup.matchAll(/<a\b[^>]*?\shref=(["'])(.*?)\1/gi)) {
+    const target = new URL(raw.replace(/&amp;/g, "&"), base);
+    if (target.hostname !== base.hostname) continue;
+    links++;
+    const dest = decodeURI(target.pathname);
+    const output = outputFileForUrl(target.href);
+    if (dest === "/404.html" || !fs.existsSync(output) || !fs.statSync(output).isFile()) {
+      failures.push(page + " -> " + raw);
+      continue;
+    }
+    if (target.hash && output.endsWith(".html")) {
+      const anchor = decodeURIComponent(target.hash.slice(1).split(":~:")[0]);
+      if (anchor && anchor.toLowerCase() !== "top") {
+        fragments++;
+        if (!ids.has(output)) {
+          const document = fs.readFileSync(output, "utf8");
+          ids.set(output, new Set([...document.matchAll(/\sid=["']([^"']+)["']/gi)].map((m) => m[1])));
+        }
+        if (!ids.get(output).has(anchor)) failures.push(page + " -> " + raw);
+      }
+    }
+    if (page !== "/404.html" && dest !== page) {
+      if (!incoming.has(dest)) incoming.set(dest, new Set());
+      incoming.get(dest).add(page);
+    }
+  }
   const internalHrefs = [...html.matchAll(/href="((?:https:\/\/toolmanai\.com)?\/(?:posts|tutorials)\/[^\"]*)"/g)].map((match) => match[1]);
   assert.deepEqual(internalHrefs, [], `${path.relative(dist, file)} must not link to legacy post or tutorial URLs`);
   assert.ok(!parserInsertedGtag.test(html), `${path.relative(dist, file)} must not parser-insert gtag.js`);
   assert.ok(!html.includes("data-defer-src"), `${path.relative(dist, file)} images must expose their real src`);
 }
+assert.deepEqual(failures, [], "Broken internal links:\n" + failures.join("\n"));
+for (const pathname of publishedPaths) assert.ok(incoming.has(pathname), "Orphan page: " + pathname);
+console.log('Verified ' + links + ' internal links including ' + fragments + ' fragments, ' + publishedPaths.size + ' canonical pages and ' + datedPosts + ' article dates');
 
 const notFoundHtml = read("dist/404.html");
 assert.ok(notFoundHtml.includes('name="robots" content="noindex, follow"'), "404 page must be noindex");

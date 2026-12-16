@@ -45,11 +45,12 @@ pnpm post:prepare
 
 该命令会用 Sharp（WebP quality 82、effort 6）递归转换图片，自动更新 Markdown、frontmatter 以及 Astro/JS/TS/CSS 源码中的本地引用。只有在所有旧引用都已迁移、目标 WebP 存在且图片校验通过后才会删除 PNG/JPG 原图。已有且比源图新的 WebP 会跳过；需要重新编码时可运行 `pnpm images:optimize -- --force`，需要临时保留原图时可加 `--keep-originals`。
 
-`pnpm images:check` 会检查未优化图片、缺失的本地图片和空 alt；它也已接入 `pnpm test`。`.github/workflows/quality.yml` 会在 PR 和 `website-h5` push 时运行测试与静态构建，因此 PNG/JPG 或坏引用无法进入正常发布流程。通用占位 alt（“这是图片描述”）会输出警告，便于后续逐篇完善，但暂不阻断构建。
+`pnpm images:check` 会检查未优化图片、缺失的本地图片和空 alt；它也已接入 `pnpm test`。`.github/workflows/quality.yml` 会在 PR 和 `website-h5` push 时运行测试与静态构建，因此 PNG/JPG 或坏引用无法进入正常发布流程。通用占位 alt（“这是图片描述”）会触发图片检查警告，并使文章源码测试失败。
 
 ## 部署与站点集成
 
-- 生产环境仅使用 Cloudflare Pages；`public/_redirects` 是唯一重定向配置源，仓库不保留 Vercel 配置。
+- 生产环境使用 Cloudflare Pages。静态跳转在 `public/_redirects` 维护。旧版归档页需要读取分类参数，只有 `/archive` 和 `/archive/` 会按 `public/_routes.json` 调用 `functions/archive.js`。已知分类返回 301 到相应栏目，其他值回到教程列表。
+- 文章的 sitemap 日期取自 `dateModified`。修改正文时更新该字段，其他没有可信日期的页面不填。构建后运行 `pnpm verify:seo` 会检查站内链接、规范网址、历史跳转和结构化数据，GitHub 的质量检查也会执行它。
 - Google 站点验证与 Google Analytics 统一由 `src/config/integrations.mjs` 提供默认值，再由 `src/components/SiteIntegrations.astro` 注入一次。需要切换账号时，在 Cloudflare Pages 设置对应的 `PUBLIC_GOOGLE_SITE_VERIFICATION` 或 `PUBLIC_GOOGLE_ANALYTICS_ID` 环境变量覆盖默认值。
 - `public/llms.txt` 由文章 frontmatter 与工具数据自动生成。修改内容后可运行 `pnpm generate:llms`；构建前会自动更新，测试会检查文件是否同步。
 
@@ -59,11 +60,15 @@ pnpm post:prepare
 
 Push 到 `website-h5` 后，`.github/workflows/indexnow.yml` 会自动执行以下流程：
 
-1. 根据前后两个 Git 提交识别真正受影响的页面；文章改动只提交文章页、首页和博客列表页。
+1. 独立构建上次成功通知的版本和本次版本。若查不到合适的基准，回退到推送前的提交。比较页面标题、描述、正文、主要链接和具体重定向，生成新增、变更及删除网址清单。页脚或样式变化不触发全量通知。
 2. 轮询 `https://toolmanai.com/deployment.json`，直到其中的 `CF_PAGES_COMMIT_SHA` 与本次 push 完全一致。
-3. 确认 Cloudflare Pages 已发布该提交后，再调用 IndexNow。站点结构变更或首次发布 key 时，从生产 sitemap 读取 URL。
+3. 确认 Cloudflare Pages 已发布该提交后，将差异清单交给 IndexNow。没有变化时跳过通知。
 
-该工作流不需要 GitHub Secret；IndexNow key 按协议本来就通过站点根目录的文本文件公开验证。
+对比时，旧版本按其最近成功检查的时间构建，避免漏掉本次推送刚好带上线的定时文章。新版本通过 SEO 检查后才会发送通知。
+
+定时发布会先记录已到期且线上仍返回 404 的文章，连同受影响的栏目、教程列表和首页生成清单。上线后确认这些网址均返回 200 且规范网址正确，再发送通知。若验证或通知失败，请在原运行记录中选择 **Re-run failed jobs** 复用原始清单。
+
+IndexNow 通知使用公开的站点验证文件。定时发布触发构建另需配置 `CLOUDFLARE_PAGES_DEPLOY_HOOK`，请勿公开部署钩子。
 
 首次启用时，应先把验证文件部署到生产站。确认 `https://toolmanai.com/41edbf7721a023c052c2d785e69dab39.txt` 可访问后，再提交 URL：
 

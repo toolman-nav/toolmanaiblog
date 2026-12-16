@@ -1,4 +1,4 @@
-import { isPublished } from "../src/lib/publication.mjs";
+import { readPosts } from "./published-posts.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,41 +6,8 @@ import siteData from "../src/data/site.mjs";
 import { blogDetailPath, toolDetailPath } from "../src/lib/routes.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const postsDir = path.join(root, "src", "content", "posts");
 const outputPath = path.join(root, "public", "llms.txt");
 const siteUrl = "https://toolmanai.com";
-
-function scalar(frontmatter, key) {
-  const match = frontmatter.match(new RegExp(`^${key}:\\s*(.+)$`, "m"));
-  if (!match) return "";
-  const value = match[1].trim();
-  if (value.startsWith('"') && value.endsWith('"')) {
-    try {
-      return JSON.parse(value);
-    } catch {
-      return value.slice(1, -1);
-    }
-  }
-  return value.replace(/^['"]|['"]$/g, "");
-}
-
-function readPosts() {
-  return fs.readdirSync(postsDir)
-    .filter((file) => file.endsWith(".md"))
-    .map((file) => {
-      const source = fs.readFileSync(path.join(postsDir, file), "utf8");
-      const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] || "";
-      return {
-        title: scalar(frontmatter, "title"),
-        slug: scalar(frontmatter, "slug"),
-        description: scalar(frontmatter, "description"),
-        published: scalar(frontmatter, "published"),
-        draft: scalar(frontmatter, "draft") === "true",
-      };
-    })
-    .filter((post) => isPublished(post) && post.title && post.slug)
-    .sort((a, b) => b.published.localeCompare(a.published) || a.title.localeCompare(b.title, "zh-CN"));
-}
 
 function absolute(pathname) {
   return new URL(pathname, siteUrl).href;
@@ -79,7 +46,8 @@ function render() {
 
 const generated = render();
 if (process.argv.includes("--check")) {
-  const current = fs.existsSync(outputPath) ? fs.readFileSync(outputPath, "utf8") : "";
+  // Git can check the tracked file out with CRLF on Windows.
+  const current = fs.existsSync(outputPath) ? fs.readFileSync(outputPath, "utf8").replace(/\r\n/g, "\n") : "";
   if (current !== generated) {
     console.error("public/llms.txt is out of date; run pnpm generate:llms");
     process.exit(1);

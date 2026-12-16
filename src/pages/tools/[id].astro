@@ -6,6 +6,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import RelatedTutorials from "../../components/RelatedTutorials.astro";
 import BackToTop from "../../components/BackToTop.astro";
 import { postsToArticles } from "../../lib/posts.mjs";
+import { guidesForTool } from "../../lib/tool-guides.mjs";
 import { toolDetailPath } from "../../lib/routes.mjs";
 import { breadcrumbSchema, softwareApplicationSchema } from "../../lib/seo.mjs";
 import { renderToolContent } from "../../lib/site-utils.mjs";
@@ -19,9 +20,9 @@ export function getStaticPaths() {
 
 const { tool } = Astro.props;
 const posts = await getCollection("posts", ({ data }) => isPublished(data));
-const relatedTutorials = postsToArticles(posts).filter((article) => article.relatedTools.includes(tool.slug || tool.id) || article.relatedTools.includes(tool.id));
-const title = `${tool.name} - AI工具详情 - 工具人AI导航`;
-const description = `${tool.name}：${tool.description}`;
+const relatedTutorials = guidesForTool(tool, postsToArticles(posts));
+const title = `${tool.seoTitle || tool.name} - 工具人AI导航`;
+const description = tool.seoDescription || tool.description;
 const detailVisual = tool.icon || tool.cover;
 const canonical = toolDetailPath(tool);
 const structuredData = [
@@ -59,7 +60,10 @@ const structuredData = [
           </div>
         </div>
       </div>
-      <div class="tool-detail-content" set:html={renderToolContent(tool.content)} />
+      <div class="tool-detail-content">
+        <Fragment set:html={renderToolContent(tool.content)} />
+        {tool.reference && <p><a href={tool.reference.url} target="_blank" rel="noopener noreferrer">{tool.reference.name} ↗</a></p>}
+      </div>
       <RelatedTutorials articles={relatedTutorials} />
     </article>
     <BackToTop />

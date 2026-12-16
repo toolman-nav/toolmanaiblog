@@ -15,6 +15,13 @@ Toolman AI Navigation is a Chinese AI tools and tutorials directory focused on p
 
 ## 教程文章
 
+- [OpenAI Skydive 是什么？国内怎么用？（手把手教程）](https://toolmanai.com/blog/openai-skydive-guide/): OpenAI Skydive 国内使用教程：它和 dot、Codex 有什么区别，macOS 26 与 Pro 订阅的四个硬条件，四个充值渠道，装好后的五步上手、各档额度换算和隐私避坑。
+- [GPT-6.3 Astra 国内怎么用？Plus 如何充值升级？（附避坑指南）](https://toolmanai.com/blog/gpt-6-3-astra-china-guide/): GPT-6.3 Astra 于 12 月 11 日发布：Free 和 Go 用不了、Plus 就能开，但入口不在 Chat 而在 Work 和 Codex。这篇讲清谁能用、四个充值渠道怎么选、五步找到模型、3 倍额度怎么算，附 6 条避坑。
+- [Nano Banana 3怎么用？图层拆分、局部改图、透明底，从0上手一文看懂](https://toolmanai.com/blog/nano-banana-3-guide/): Nano Banana 3 完整教程：交互式局部改图、一键拆图层、原生透明底与分层 SVG 怎么用，各分辨率价格、可用入口、国内上手路径，附 3 个可直接复制的提示词。
+- [ChatGPT dot怎么用？从创建到派第一个任务，5个能力一文看懂](https://toolmanai.com/blog/chatgpt-dot-guide/): ChatGPT dot 完整教程：它和普通 ChatGPT、Codex 有什么区别，Plus 用户怎么创建第一个 dot、连接 Gmail 和日历、设定权限规则、让它每天早上自动出摘要，以及和 Grok Bot 的差别。
+- [Claude、GPT、Gemini怎么协同工作？6 步搭出属于你的多模型 AI 工作流](https://toolmanai.com/blog/multi-model-ai-workflow/): 让 Claude 当总指挥、GPT 干硬活、Gemini 写文案：完整的多模型协同工作流教程，含分工逻辑、六个步骤、审查刹车规则，以及四家会员的国内开通方式。
+- [月预算20美元，AI会员怎么选？ChatGPT、Gemini、Claude、Grok 对比](https://toolmanai.com/blog/ai-membership-comparison-2026/): 月预算只有20美元，ChatGPT Plus、Google AI Pro、Claude Pro、Grok Premium 该开哪个？四家价格、可用模型、额度和短板逐项对比，附各自的国内开通方式。
+- [Gemini 4 桌面版使用教程：下载安装、4款模型怎么选？对话和任务的区别？一文看懂](https://toolmanai.com/blog/gemini-4-desktop-guide/): Gemini 4 保姆级教程：桌面版下载、Hydrogen/Neon/Carbon 怎么选、对话和任务的区别、Mac 全局快捷键与语音输入、Antigravity 写代码，附国内升级订阅方法和避坑清单。
 - [Google Antigravity 装好打不开？从登录排查、汉化到 Claude Code 工作流迁移](https://toolmanai.com/blog/antigravity-guide/): Google Antigravity 国内保姆级教程：Gemini 4 模型怎么选、Google AI Pro 怎么订、装好打不开和黑屏怎么排查、界面怎么汉化，以及把 Claude Code 的 skills 和工作流迁过来。
 - [OpenAI 发福利了！每月最高 $500 的 API 额度免费领，你领了吗？（附领取方法）](https://toolmanai.com/blog/chatgpt-api-credits-guide/): OpenAI 给 ChatGPT Pro 和 Business 订阅用户发免费 API 额度，最高每月 500 美元，不用绑卡。这篇讲清额度多少、谁能领、三分钟怎么领，以及月底清零等 5 个坑。
 - [Grok Bot国内怎么用？从订阅到派第一个任务，新手小白也能上手（附避坑指南）](https://toolmanai.com/blog/grok-bot-guide/): Grok Bot国内保姆级教程：会员怎么选、怎么充，如何5步派第一个任务，一篇文章讲透！附职场和程序员的真实用法与4条避坑提醒。
@@ -24,22 +31,22 @@ Toolman AI Navigation is a Chinese AI tools and tutorials directory focused on p
 - [【2026最新】DeepSeek Harness保姆级安装教程：下载、桌面版、插件、模型接入，手把手教学！](https://toolmanai.com/blog/deepseek-harness-install-guide/): DeepSeek Harness小白保姆级教程：命令行安装、第三方桌面版下载、接入DeepSeek/Kimi/GLM等模型、装插件，一步步手把手教，附打不开的解决办法和插件推荐。
 - [【2026最新】Telegram注册教程！收不到验证码、SMS Fee收费、封号，一篇全解决（保姆级）](https://toolmanai.com/blog/telegram-account-guide/): Telegram国内注册保姆级教程：+86为什么不行、虚拟号接码怎么跳过SMS Fee、成品号怎么买怎么验收、日常使用怎么防封，一篇全讲清。
 - [GPT-6 Astra国内使用教程！从订阅到避坑，保姆级攻略，看完少走弯路](https://toolmanai.com/blog/gpt-6-astra-china-guide/): GPT-6 Astra已向Plus用户全量开放，但普通Chat模式里根本没有它！这篇讲清入口位置（Work模式/Codex）、各套餐额度、国内充值方法和避坑指南。
-- [【2026】真·保姆级教程！谷歌账号+海外邮箱国内注册全流程（+86手机号演示）](https://toolmanai.com/blog/google-account-email-guide/): 手把手教你注册Proton Mail等海外邮箱和谷歌账号，+86手机号演示全程可用，附Gmail注册失败解决方案和新号养号技巧，拿到海外AI通行证。
+- [谷歌账号怎么注册？用已有邮箱或新建 Gmail，收不到验证码怎么排查](https://toolmanai.com/blog/google-account-email-guide/): 创建 Google 账号一定要 Gmail 吗？从现有邮箱、新建 Gmail 与 Proton Mail 三种需求出发，逐步核对验证邮件、手机区号和账号恢复选项，区分短信延迟与号码被拒绝。
 - [OpenAI Codex国内保姆级教程：从安装、手机验证到接入DeepSeek，一篇全搞定！](https://toolmanai.com/blog/codex-china-guide-2026/): 2026最新Codex国内使用教程：从0开始安装（Win/Mac）、手机验证解决方案、Plus/Pro充值订阅、接入DeepSeek省钱方案、常见报错解决，一篇讲全，新手照做就能用。
-- [Claude国内使用教程：3种使用方法+Claude Pro充值订阅+防封指南](https://toolmanai.com/blog/claude-china-guide-2026/): 2026最新Claude国内使用教程，详细介绍Claude官网、Poe、OpenRouter及国内第三方3种使用方法，并讲解Claude Pro/Max充值订阅、国内支付以及Claude账号稳定使用和防封注意事项，新手也能看懂。
-- [Claude Fable 5 来了！强是真强，但苟也是真苟（附国内使用教程）](https://toolmanai.com/blog/claude-fable-5-review/): Claude Fable 5是当下你能摸到的最强模型，没有之一，附上国内使用教程，快来看看！
+- [Claude 国内能用吗？官网、Poe、OpenRouter 和第三方服务怎么选](https://toolmanai.com/blog/claude-china-guide-2026/): 中国大陆在 Claude 支持地区内吗？从写作、开发和多模型对比三个场景出发，了解 Claude 官网、Poe、OpenRouter 与第三方服务在功能、账号、计费和数据处理上的区别。
+- [Claude Fable 5 还值得用吗？从首发版到 5.2，怎么选套餐、算成本](https://toolmanai.com/blog/claude-fable-5-review/): Claude Fable 5 首发时的试用说明还能用吗？对照 Anthropic 公告梳理版本变化，区分 Pro、Max 和 API 的计费方式，用一份合同修订例子判断何时值得使用 Fable 5.2。
 - [免费还好用！Google AI Studio保姆级教程](https://toolmanai.com/blog/google-ai-studio-guide/): 详解Google AI Studio新版界面与7大进阶玩法。从模型选择到零代码开发应用，教你免费体验Gemini 3 Pro及Nano Banana AI修图神器。
 - [AI怎么做思维导图？教你一招搞定！（保姆级教程）](https://toolmanai.com/blog/ai-mindmap-guide/): 还在为整理笔记头秃？教你用AI一键把文档转成思维导图！涵盖WPS AI、NotebookLM及Markmap神级用法，告别手动排版，工作学习效率翻倍。
 - [Suno ai怎么使用？从入门到进阶(详细教程)](https://toolmanai.com/blog/suno-ai-music-guide/): 零基础也能用AI写歌！本文详解Suno AI的国内注册登录、充值订阅渠道及保姆级创作教程。涵盖Simple与Custom模式详解及Meta Tags进阶技巧，助你通过AI音乐变现。
-- [Claude Code国内使用指南：从安装到接入国产模型，手把手教学](https://toolmanai.com/blog/claude-code-guide/): 手把手带你用国产模型丝滑替代，快速拿下这款当前最强 AI 编程神器 —— Claude Code
-- [Spotify注册及使用指南：3种方法解锁Premium会员!](https://toolmanai.com/blog/spotify-premium-guide/): 详解国内如何注册Spotify及订阅Premium会员。深度对比免费版与会员权益，提供官网直充、礼品卡及第三方代充三种稳定渠道，畅享全球无损音乐。
-- [Poe国内如何订阅和使用？手把手教你|Poe国内订阅充值办法](https://toolmanai.com/blog/poe-subscription-guide/): 详解Poe四大优势、API调用方法及国内订阅全攻略，原生体验Sora2和Veo3.1视频生成。低风险、不降智，国内用户最佳的AI替代方案，支持API调用。
-- [NotebookLM国内如何使用？93%的人还不知道的谷歌免费工具](https://toolmanai.com/blog/notebooklm-guide/): 谷歌最强免费AI笔记工具NotebookLM国内实用教程，不仅免费，还能把枯燥资料变成生动的音频播客！绝不胡编乱造，学生党与打工人必备的效率救星！
-- [3款免费AI PPT工具：3分钟搞定麦肯锡级汇报！（保姆级教程）](https://toolmanai.com/blog/ai-ppt-tools-guide/): 3款被低估的免费AI神器，无需付费，不限次数，一键生成专业级演示文稿与可视化图表。立即查看教程！
-- [最新安卓手机安装Google Play保姆级教程（含谷歌三件套下载）](https://toolmanai.com/blog/google-play-install-guide/): 解决安卓手机无法使用谷歌商店的痛点！详解三种安装谷歌三件套的方法（系统自带/一键安装/手动下载），附Gmail注册及接码技巧，亲测有效。立即查看！
-- [最新美区Apple ID注册及充值保姆级教程，3分钟丝滑拿下！](https://toolmanai.com/blog/us-apple-id-guide/): 亲测有效！手把手教你注册美区苹果账号，只需国内手机号+邮箱。全流程图文解析，无需海外信用卡，轻松下载chatgpt等海外应用，立即查看！
-- [最新超详细Claude国内使用攻略（含订阅+白嫖方法）](https://toolmanai.com/blog/claude-subscription-guide/): Claude Pro国内充值订阅和使用教程，手把手教你如何注册Claude账号，以及使用Cursor、OpenRouter和Poe等第三方平台访问Claude模型的详细对比。附国内支付及API调用指南。
-- [最新ChatGPT Plus国内升级订阅和使用方法盘点，超全！](https://toolmanai.com/blog/chatgpt-plus-subscription-guide/): 教你3招轻松搞定ChatGPT Plus订阅！无需国外信用卡，支持国内支付方式，安全稳定不踩雷。立即查看详细步骤！
+- [Claude Code国内使用指南：从安装到接入国产模型，手把手教学](https://toolmanai.com/blog/claude-code-guide/): 从安装 Claude Code 到接入智谱、Kimi 或 DeepSeek，逐步核对终端环境变量、模型名称和 API 额度，定位配置后仍无法对话的原因。
+- [Spotify注册及使用指南：3种方法解锁Premium会员!](https://toolmanai.com/blog/spotify-premium-guide/): Spotify 免费版和 Premium 有哪些区别？从注册、安装到查看订阅选项，结合旧版截图讲解如何核对账号地区、确认付款渠道和下次续费时间。
+- [Poe 国内能订阅吗？积分充值、套餐选择和取消续费指南](https://toolmanai.com/blog/poe-subscription-guide/): Poe 国内能订阅吗？按官网地区表核对网页、iOS 和安卓的购买条件，用一条消息估算积分消耗，区分会员续费与单次充值，再按原付款渠道取消订阅。附 Poe API 密钥和积分明细入口。
+- [NotebookLM 怎么用？用两份会议记录练习提问、核对引用和生成播客](https://toolmanai.com/blog/notebooklm-guide/): NotebookLM 已更名为 Gemini Notebook。用两份日期冲突的会议记录，练习添加来源、筛选资料、点击引用检查原文，再把核对过的内容做成复习卡、思维导图和音频概览。
+- [AI 怎么做 PPT？用 Z.ai、Napkin AI 和 Kimi 从提纲做到图表](https://toolmanai.com/blog/ai-ppt-tools-guide/): 用 Z.ai 把汇报提纲排成幻灯片，用 Napkin AI 把段落转成图表，再看 Kimi 适合哪些演示任务。附在线编辑步骤和导出前的检查方法。
+- [安卓手机怎么安装 Google Play？谷歌三件套与设备认证排查](https://toolmanai.com/blog/google-play-install-guide/): 安卓手机找不到 Google Play 商店时，先检查系统内置的谷歌基础服务，再分清服务框架、Play 服务和商店各自的作用。附机型兼容性与 Google 账号登录排查步骤。
+- [美区 Apple ID 怎么注册？已有 Apple 账户换区前要检查什么](https://toolmanai.com/blog/us-apple-id-guide/): 搬到美国后如何创建 Apple 账户或更改现有账号地区？按苹果官方流程核对账户余额、未结束的订阅、家人共享和付款资料，了解换区对 iCloud 内容及礼品卡兑换的影响。
+- [Claude 能免费用吗？免费额度、Pro 订阅和取消续费指南](https://toolmanai.com/blog/claude-subscription-guide/): 核对中国大陆能否使用 Claude 免费版和订阅 Pro，了解免费额度何时重置、网页版如何升级、付款后仍显示 Free 怎么排查，以及如何在网页或手机端关闭续费。
+- [ChatGPT Plus 国内能订阅吗？开通条件、付款排查和取消续费](https://toolmanai.com/blog/chatgpt-plus-subscription-guide/): 核对 ChatGPT Plus 的支持地区和网页月费，区分官网、App Store、Google Play 和第三方服务。已扣款仍显示免费版时，按原购买渠道核对账号、恢复购买或取消续费。
 
 ## 工具目录
 
@@ -50,10 +57,10 @@ Toolman AI Navigation is a Chinese AI tools and tutorials directory focused on p
 - [账号星球](https://toolmanai.com/tools/account-planet/): 第三方账号与订阅服务，站内教程涉及 AI、通讯与数字服务账号。
 - [智谱开放平台 BigModel](https://toolmanai.com/tools/bigmodel/): 面向开发者的模型服务平台，可为编程助手和应用提供模型 API。
 - [APKMirror](https://toolmanai.com/tools/apkmirror/): 第三方安卓安装包下载网站，站内 Google Play 教程介绍了通过它查找安装包的方法。
-- [Apple Account（Apple ID）](https://toolmanai.com/tools/apple-account/): 用于管理 Apple 服务的账号，站内教程覆盖注册、地区设置与充值流程。
+- [Apple Account（Apple ID）](https://toolmanai.com/tools/apple-account/): 用于管理 Apple 服务的账号，站内教程覆盖注册、地区设置与礼品卡兑换条件。
 - [CC Switch](https://toolmanai.com/tools/cc-switch/): 用于管理 AI 编程工具的模型服务配置，减少手动切换配置的操作。
 - [ChatGPT](https://toolmanai.com/tools/chatgpt/): OpenAI 推出的通用 AI 助手，适合问答、写作、代码、数据分析和多模态任务。
-- [CheckCC](https://toolmanai.com/tools/checkcc/): 站内 Claude 教程提及的环境检查入口，检测结果不代表账号使用保证。
+- [CheckCC](https://toolmanai.com/tools/checkcc/): 第三方环境检查工具，用于记录访问异常，检测结果不能证明账号具备使用权限。
 - [Cherry Studio](https://toolmanai.com/tools/cherry-studio/): 多模型 AI 客户端，站内 Claude 教程将其列为模型 API 的使用场景。
 - [Claude](https://toolmanai.com/tools/claude/): Anthropic 推出的对话式 AI 助手，适合长文本理解、写作、分析和代码协作。
 - [Claude Code](https://toolmanai.com/tools/claude-code/): 面向开发者的命令行 AI 编程助手，可在终端中理解项目并协助修改代码。
@@ -74,11 +81,11 @@ Toolman AI Navigation is a Chinese AI tools and tutorials directory focused on p
 - [Markmap](https://toolmanai.com/tools/markmap/): 将 Markdown 层级大纲渲染成可交互的思维导图，适合整理 AI 生成的笔记。
 - [Napkin AI](https://toolmanai.com/tools/napkin-ai/): 将文字内容转为可视化图示，适合演示文稿中的概念说明与流程表达。
 - [NextChat](https://toolmanai.com/tools/nextchat/): 开源 AI 对话客户端，站内 Claude 教程中作为 API 客户端举例。
-- [NotebookLM](https://toolmanai.com/tools/notebooklm/): Google 的 AI 笔记与资料理解工具，适合基于文档做问答、摘要和音频概览。
+- [NotebookLM](https://toolmanai.com/tools/notebooklm/): Google 的资料问答与笔记工具，现名 Gemini Notebook，可用于整理摘要、核对引用和生成音频概览。
 - [Ollama](https://toolmanai.com/tools/ollama/): 本地模型运行与接入工具，站内 Harness 教程列有本地接口配置示例。
 - [OpenAI Codex](https://toolmanai.com/tools/codex/): AI 编程助手，用于理解项目、编写代码和协助完成开发任务。
 - [OpenRouter](https://toolmanai.com/tools/openrouter/): 提供多家模型的聚合 API，适合为兼容客户端和应用配置模型服务。
-- [Ping0](https://toolmanai.com/tools/ping0/): IP 信息查询与网络环境检查入口，站内 Claude 教程中有提及。
+- [Ping0](https://toolmanai.com/tools/ping0/): 查询公网 IP 信息，便于记录网络环境变化，辅助排查网页访问问题。
 - [Poe](https://toolmanai.com/tools/poe/): Quora 推出的多模型 AI 对话平台，可在一个入口体验多种主流模型。
 - [Proton Mail](https://toolmanai.com/tools/proton-mail/): 提供电子邮件收发与账号管理，站内教程包含邮箱注册步骤。
 - [SMS-Man](https://toolmanai.com/tools/sms-man/): 第三方短信接收服务，站内注册教程中有相关使用说明。

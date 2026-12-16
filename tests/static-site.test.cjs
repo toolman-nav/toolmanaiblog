@@ -41,6 +41,7 @@ assert.ok(qualityWorkflow.includes("pnpm/setup@v1"), "quality workflow should us
 assert.ok(qualityWorkflow.includes("runtime: node@24.18.1"), "quality workflow should pin the verified Node runtime");
 assert.ok(qualityWorkflow.includes("run: pnpm test"), "quality workflow should run source and image checks");
 assert.ok(qualityWorkflow.includes("run: pnpm build"), "quality workflow should build the static site");
+assert.ok(qualityWorkflow.includes("run: pnpm verify:seo"), "quality workflow should check rendered internal links");
 assert.ok(exists("src/pages/deployment.json.js"), "Cloudflare deployment marker endpoint should exist");
 assert.ok(read("src/pages/deployment.json.js").includes("CF_PAGES_COMMIT_SHA"), "deployment marker should use Cloudflare's commit SHA");
 assert.ok(read("astro.config.mjs").includes("picomatch-esm.mjs"), "Astro should route picomatch through its ESM compatibility bridge");
@@ -103,6 +104,7 @@ for (const file of postFiles) {
   }
   assert.ok(!source.match(/!\[[^\]]*]\(https?:\/\/[^)]*(feishu|larksuite)[^)]*\)/i), `${file} should not render Feishu/Lark image embeds`);
   assert.ok(!source.match(/!\[\s*]\(/), `${file} content images must have descriptive alt text`);
+  assert.ok(!source.includes("![这是图片描述]"), file + " still has placeholder alt text");
   assert.ok(!source.includes("12.8k 阅读"), `${file} should not contain fake reads`);
   const frontmatter = source.split("---")[1] || "";
   for (const phrase of ["需人工核实", "人工复核", "人工补充", "这篇教程适合谁阅读"]) {

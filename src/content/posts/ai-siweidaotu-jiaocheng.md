@@ -43,11 +43,11 @@ faq:
 
 * **WPS AI / XMind AI**：如果你本来就在用这些软件办公，直接点一下里面的“AI 生成”按钮就行，学习成本几乎为零。
 
-* Notebooklm：为处理海量信息而生的神器，可以说是“你的第二大脑 ”。
+* **NotebookLM（现名 Gemini Notebook）** 可以根据上传的资料整理主题分支，适合对照原文检查脑图遗漏的内容。
 
 具体使用可以看之前这篇：
 
-[NotebookLM国内如何使用？93%的人还不知道的谷歌免费工具](https://toolmanai.com/blog/notebooklm-guide/)
+[NotebookLM 资料导入、引用核对与思维导图教程](https://toolmanai.com/blog/notebooklm-guide/)
 
 ***
 

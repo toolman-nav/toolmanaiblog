@@ -3,7 +3,7 @@ title: "【2026最新】DeepSeek Harness保姆级安装教程：下载、桌面�
 seoTitle: "DeepSeek Harness 安装教程 2026"
 slug: deepseek-harness-install-guide
 published: 2026-09-12
-dateModified: 2026-09-10
+dateModified: 2026-09-12
 description: "DeepSeek Harness小白保姆级教程：命令行安装、第三方桌面版下载、接入DeepSeek/Kimi/GLM等模型、装插件，一步步手把手教，附打不开的解决办法和插件推荐。"
 image: "../../assets/images/deepseek-harness-install-guide/00.webp"
 tags: ["DeepSeek", "DeepSeek Harness", "AI编程", "教程"]
